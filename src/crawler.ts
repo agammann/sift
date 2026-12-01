@@ -129,12 +129,10 @@ export class Crawler {
           "robots_unavailable",
           `robots.txt returned HTTP ${robotsResponse.status}. Collection stopped conservatively.`,
         );
-      const robots = (
-        robotsParser as unknown as (
-          url: string,
-          body: string,
-        ) => import("robots-parser").Robot
-      )(robotsUrl, robotsResponse.status === 404 ? "" : robotsResponse.body);
+      const robots = robotsParser(
+        robotsUrl,
+        robotsResponse.status === 404 ? "" : robotsResponse.body,
+      );
       const delay =
         robots.getCrawlDelay("Sift") || robots.getCrawlDelay("*") || 0;
       if (delay > 1)
