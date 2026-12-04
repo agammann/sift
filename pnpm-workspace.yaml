@@ -4,3 +4,4 @@ allowBuilds:
 overrides:
   source-map-js: 1.2.2
   proxy-addr: 2.0.8
+  cross-spawn: 7.1.1
