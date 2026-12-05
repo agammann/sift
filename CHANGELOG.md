@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+Updates the bundled `cross-spawn` dependency to 7.1.1, which clears the current audit advisories inherited through the MCP SDK. Refreshes the exact dependency notices and keeps application behavior and supported Node versions unchanged.
+
 ## 1.0.3
 
 Delivers the previously unreleased Node 26 support while preserving the Node 24.15 floor, with source and exact-archive checks on Windows, Ubuntu and macOS plus Node 24-to-26-to-24 data compatibility checks. The bundled runtime remains dependency-free at installation.
