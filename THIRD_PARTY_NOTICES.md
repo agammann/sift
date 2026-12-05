@@ -139,13 +139,13 @@ SOFTWARE.
 
 
 
-## @rolldown/binding-win32-x64-msvc@1.2.18
+## @rolldown/binding-win32-x64-msvc@1.2.19
 
 Declared license: "MIT"
 
 No root license file found; consult the upstream package for terms.
 
-## @rolldown/pluginutils@1.1.0
+## @rolldown/pluginutils@1.1.1
 
 Declared license: "MIT"
 
@@ -424,7 +424,7 @@ LICENSE
 
 
 
-## @types/react@19.3.0
+## @types/react@19.3.3
 
 Declared license: "MIT"
 
@@ -1778,7 +1778,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 
-## cross-spawn@7.0.6
+## cross-spawn@7.1.1
 
 Declared license: "MIT"
 
@@ -1851,7 +1851,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## csstype@3.2.3
+## csstype@3.2.4
 
 Declared license: "MIT"
 
@@ -6881,7 +6881,7 @@ SOFTWARE.
 
 
 
-## postcss@8.5.32
+## postcss@8.5.33
 
 Declared license: "MIT"
 
@@ -6911,7 +6911,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 
-## prettier@3.9.10
+## prettier@3.10.1
 
 Declared license: "MIT"
 
@@ -7377,7 +7377,7 @@ THE SOFTWARE.
 
 
 
-## rolldown@1.2.18
+## rolldown@1.2.19
 
 Declared license: "MIT"
 
@@ -9094,7 +9094,7 @@ THE SOFTWARE.
 
 
 
-## vite@8.3.7
+## vite@8.3.8
 
 Declared license: "MIT"
 
