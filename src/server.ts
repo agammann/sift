@@ -107,7 +107,25 @@ export async function startServer(
           return send({ deleted: true });
         }
         if (c[2] === "sources" && req.method === "GET")
-          return send({ sources: store.sources(cid) });
+          return send({
+            sources: store.sources(cid).map((source) => {
+              if (
+                !["failed", "partial", "timed_out", "interrupted"].includes(
+                  source.status,
+                )
+              )
+                return source;
+              const latest = store.get(
+                "SELECT error FROM jobs WHERE source_id=? ORDER BY started_at DESC,rowid DESC LIMIT 1",
+                source.id,
+              );
+              return {
+                ...source,
+                refresh_error:
+                  latest?.error || "Check the source and retry Refresh.",
+              };
+            }),
+          });
         if (c[2] === "sources" && req.method === "POST")
           return send(store.createSource(cid, body), 201);
         if (c[2] === "profile" && req.method === "GET")

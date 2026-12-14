@@ -41,6 +41,12 @@ If you prefer a `sift` command, the [installation guide](docs/GETTING_STARTED.md
 
 ## Your first collection
 
+For offline practice, [build this checkout](CONTRIBUTING.md). The published 1.0.4 archive lacks the sample.
+Create a collection, choose **Import offline sample**
+in **Sources**, then search for `retry delay`. The fictional Example SDK guide says
+500 milliseconds. Refresh reads the same bundled page without network access.
+Try `quasar` for zero matches. Search shows refresh errors for the selected sources alongside any saved matches. Open **Sources → Inspect** for page details.
+
 1. Choose **Create your first collection** and give it a name.
 2. Choose **Add source**. Enter a public documentation **Start URL** and matching **Allowed paths**, such as `/docs`. Use commas for multiple paths.
 3. Choose **Save source**, then **Refresh**. Saving alone does not fetch pages. Use **Inspect** to see outcomes and warnings.

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { api, date } from "./api.js";
 import { Button, Empty, Markdown, HeadingLabel } from "./components.js";
+import { sample } from "../src/sample.js";
 import type { Source } from "../src/model.js";
 export function Search({
   cid,
@@ -9,7 +10,7 @@ export function Search({
   read,
 }: {
   cid: string;
-  sources: Source[];
+  sources: (Source & { refresh_error?: string })[];
   act: (f: () => Promise<any>) => Promise<void>;
   read: (id: string, rid?: string) => void;
 }) {
@@ -59,7 +60,10 @@ export function Search({
         <select
           aria-label="Source filter"
           value={sid}
-          onChange={(e) => setSid(e.target.value)}
+          onChange={(e) => {
+            setSid(e.target.value);
+            setResult(null);
+          }}
         >
           <option value="">All sources</option>
           {sources.map((s) => (
@@ -71,7 +75,10 @@ export function Search({
         <select
           aria-label="Version filter"
           value={version}
-          onChange={(e) => setVersion(e.target.value)}
+          onChange={(e) => {
+            setVersion(e.target.value);
+            setResult(null);
+          }}
         >
           <option value="">All versions</option>
           {[...new Set(sources.map((s) => s.version).filter(Boolean))].map(
@@ -83,6 +90,20 @@ export function Search({
           )}
         </select>
       </form>
+      {sources.map((s) =>
+        s.collection_id === cid &&
+        s.refresh_error &&
+        (!sid || sid === s.id) &&
+        (!version || version === s.version) ? (
+          <p key={s.id} role="status" className="warning">
+            <strong>
+              {s.name} · Refresh {s.status.replaceAll("_", " ")}
+            </strong>
+            <br />
+            {s.refresh_error}
+          </p>
+        ) : null,
+      )}
       {!result ? (
         <Empty title="Find the evidence behind an answer.">
           Search collected content by words or API names. Results use SQLite
@@ -113,9 +134,13 @@ export function Search({
                 </button>
               </h3>
               <Markdown text={r.passage} />
-              <a href={r.source_url} target="_blank" rel="noreferrer">
-                {r.source_url}
-              </a>
+              {r.source_url === sample.url ? (
+                <small>Fictional example bundled with Sift</small>
+              ) : (
+                <a href={r.source_url} target="_blank" rel="noreferrer">
+                  {r.source_url}
+                </a>
+              )}
               <small>
                 Fetched {date(r.fetched_at)} · checked {date(r.last_checked)}
               </small>
@@ -152,8 +177,7 @@ export function Search({
         </div>
       ) : (
         <Empty title="No matching passages">
-          Try fewer words, another API name, or remove source and version
-          filters.
+          No matches in saved pages. Try fewer words or remove filters.
         </Empty>
       )}
     </>
@@ -252,9 +276,13 @@ export function Document({
         {doc.collection_name} / {doc.source_name} /{" "}
         {doc.version || "Version unknown"}
       </p>
-      <a href={doc.source_url} target="_blank" rel="noreferrer">
-        Open original evidence ↗
-      </a>
+      {doc.source_url === sample.url ? (
+        <p>Fictional example bundled with Sift. No external page exists.</p>
+      ) : (
+        <a href={doc.source_url} target="_blank" rel="noreferrer">
+          Open original evidence ↗
+        </a>
+      )}
       <p className="footnote">
         Fetched {date(doc.fetched_at)} · Last successful check{" "}
         {date(doc.last_success)}. Upstream currentness is unknown.

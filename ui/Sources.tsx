@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, date } from "./api.js";
 import { Button, Empty, Field } from "./components.js";
+import { sample } from "../src/sample.js";
 import type { Source } from "../src/model.js";
 
 export function Sources({
@@ -72,7 +73,31 @@ export function Sources({
         <div>
           <h2>Documentation sources</h2>
           <p>Only the origins and paths you allow.</p>
+          {!sources.some((s) => s.url === sample.url) && (
+            <p>
+              The offline sample is a fictional SDK guide. Try searching for
+              “retry delay”.
+            </p>
+          )}
         </div>
+        {!sources.some((s) => s.url === sample.url) && (
+          <Button
+            onClick={() =>
+              void act(async () => {
+                const s = await api(
+                  `/collections/${cid}/sources`,
+                  "POST",
+                  sample,
+                );
+                await api(`/sources/${s.id}/refresh`, "POST", {});
+                await reload();
+                await inspect(s.id);
+              })
+            }
+          >
+            Import offline sample
+          </Button>
+        )}
       </div>
       {sources.length ? (
         <div className="table-wrap">
@@ -93,7 +118,11 @@ export function Sources({
                 <tr key={s.id}>
                   <td>
                     <strong>{s.name}</strong>
-                    <small>{s.url}</small>
+                    <small>
+                      {s.url === sample.url
+                        ? "Fictional guide bundled with Sift"
+                        : s.url}
+                    </small>
                     {s.version && (
                       <small>Version: {s.version} · user supplied</small>
                     )}

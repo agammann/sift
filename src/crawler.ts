@@ -1,5 +1,6 @@
 import robotsParser from "robots-parser";
 import { load } from "cheerio";
+import { sample, sampleTransport } from "./sample.js";
 import { Store } from "./store.js";
 import {
   PublicTransport,
@@ -80,6 +81,9 @@ export class Crawler {
       userSignal,
       AbortSignal.timeout(5 * 60 * 1000),
     ]);
+    const transport =
+      source.url === sample.url ? sampleTransport : this.transport;
+    let firstFailure: string | undefined;
     let successes = 0,
       failures = 0,
       limited = false;
@@ -117,7 +121,7 @@ export class Crawler {
     };
     try {
       const robotsUrl = `${source.origin}/robots.txt`;
-      const robotsResponse = await this.transport.fetch(robotsUrl, {
+      const robotsResponse = await transport.fetch(robotsUrl, {
         signal,
         allowed: (u) => u === robotsUrl,
       });
@@ -163,7 +167,7 @@ export class Crawler {
         visitedMaps.add(mapUrl);
         if (robots.isAllowed(mapUrl, USER_AGENT) === false) continue;
         try {
-          const response = await this.transport.fetch(mapUrl, {
+          const response = await transport.fetch(mapUrl, {
             signal,
             allowed: (u) => u === mapUrl,
           });
@@ -206,6 +210,7 @@ export class Crawler {
           batch.map(async ({ url, depth }) => {
             if (robots.isAllowed(url, USER_AGENT) === false) {
               failures++;
+              firstFailure ??= "Blocked by robots.txt.";
               this.store.failed(source, url, "Blocked by robots.txt.");
               this.store.jobOutcome(
                 jid,
@@ -225,7 +230,7 @@ export class Crawler {
               if (old?.active && old?.etag) headers["If-None-Match"] = old.etag;
               if (old?.active && old?.last_modified)
                 headers["If-Modified-Since"] = old.last_modified;
-              const response = await this.transport.fetch(url, {
+              const response = await transport.fetch(url, {
                 signal,
                 headers,
                 allowed: (u) =>
@@ -239,6 +244,10 @@ export class Crawler {
                 return;
               }
               if ([404, 410].includes(response.status)) {
+                if (url === source.url) {
+                  failures++;
+                  firstFailure ??= `Start URL returned HTTP ${response.status}. Check the source URL.`;
+                }
                 this.store.failed(
                   source,
                   url,
@@ -296,6 +305,7 @@ export class Crawler {
               if (signal.aborted) return;
               failures++;
               const message = safeMessage(e);
+              firstFailure ??= message;
               this.store.failed(source, url, message);
               this.store.jobOutcome(jid, url, "failed_check", message);
             }
@@ -304,16 +314,27 @@ export class Crawler {
       }
       if (queue.length) limited = true;
       signal.throwIfAborted();
-      const status = failures ? "partial" : limited ? "bounded" : "completed";
+      const status =
+        failures && !successes
+          ? "failed"
+          : failures
+            ? "partial"
+            : limited
+              ? "bounded"
+              : "completed";
       this.store.transaction(() => {
         this.store.run(
           "UPDATE jobs SET status=?,finished_at=?,discovered=?,error=? WHERE id=?",
           status,
           now(),
           seen.size,
-          limited
-            ? "Crawl budget reached. Some discovered URLs were not checked."
-            : null,
+          [
+            firstFailure,
+            limited &&
+              "Crawl budget reached. Some discovered URLs were not checked.",
+          ]
+            .filter(Boolean)
+            .join(" ") || null,
           jid,
         );
         this.store.run(

@@ -80,7 +80,12 @@ export async function resolveDestination(
 ) {
   const addresses = isIP(hostname)
     ? [{ address: hostname, family: isIP(hostname) }]
-    : await resolver(hostname, { all: true, verbatim: true });
+    : await resolver(hostname, { all: true, verbatim: true }).catch(() => {
+        throw new SiftError(
+          "dns_failed",
+          "DNS lookup failed. Check the source hostname and network connection, then retry Refresh.",
+        );
+      });
   if (!addresses.length || addresses.some((a) => !publicAddress(a.address)))
     throw new SiftError(
       "unsafe_destination",

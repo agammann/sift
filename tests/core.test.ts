@@ -22,6 +22,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import http from "node:http";
 import { Markdown, HeadingLabel } from "../ui/components.js";
+import { Search } from "../ui/Retrieval.js";
 import { Connect } from "../ui/Settings.js";
 import { load } from "cheerio";
 
@@ -565,6 +566,26 @@ test("local HTTP origin/host/CSRF enforcement and complete management endpoints"
     });
     assert.equal(res.status, 201);
     assert.match(await (await fetch(app.origin)).text(), /Sift/);
+    const searchWarning = async () => {
+      const response = await fetch(
+        app.origin + `/api/collections/${t.c.id}/sources`,
+      );
+      const html = renderToStaticMarkup(
+        createElement(Search, {
+          cid: t.c.id,
+          sources: (await response.json()).sources,
+          act: async () => {},
+          read: () => {},
+        }),
+      );
+      return load(html)(".warning").text();
+    };
+    t.fixture.phase = "failed";
+    await t.crawler.wait(t.crawler.start(t.source.id).id);
+    assert.match(await searchWarning(), /Example v1.*HTTP 503/);
+    t.fixture.phase = "initial";
+    await t.crawler.wait(t.crawler.start(t.source.id).id);
+    assert.doesNotMatch(await searchWarning(), /HTTP 503/);
   } finally {
     await app.close();
     t.close();
@@ -663,6 +684,44 @@ test("retrieval benchmark: expected passages and source labels (original fixture
       `RETRIEVAL BENCHMARK: ${passed}/${cases.length} expected passages in top 3; original deterministic fixtures; no comparative claims.`,
     );
     assert.equal(passed, cases.length);
+  } finally {
+    t.close();
+  }
+});
+
+test("offline sample refresh and search distinguish no matches from DNS failure", async () => {
+  const t = setup();
+  try {
+    const { sample } = await import("../src/sample.js");
+    const source = t.store.createSource(t.c.id, sample);
+    assert.match(source.name, /fictional/i);
+    for (let i = 0; i < 2; i++) {
+      const job = await t.crawler.wait(t.crawler.start(source.id).id);
+      assert.equal(job.status, "completed");
+      assert.equal(t.fixture.requests.length, 0);
+      const search = (query: string) =>
+        t.store.search({ collection_id: t.c.id, query }).results;
+      assert.equal(search("retry delay").length, 1);
+      assert.equal(search("quasar").length, 0);
+    }
+    const missing = t.store.createSource(t.c.id, {
+      ...sample,
+      url: "https://docs.example.com/docs/missing",
+    });
+    const unavailable = await t.crawler.wait(t.crawler.start(missing.id).id);
+    assert.equal(unavailable.status, "failed");
+    assert.match(unavailable.error, /Start URL returned HTTP 404/);
+    const { resolveDestination } = await import("../src/network.js");
+    t.fixture.fetch = async () => {
+      await resolveDestination("fixture.invalid", async () => {
+        throw new Error("private detail");
+      });
+      throw new Error("unexpected DNS success");
+    };
+    const job = await t.crawler.wait(t.crawler.start(t.source.id).id);
+    assert.equal(job.status, "failed");
+    assert.match(job.error, /DNS lookup failed.*hostname/);
+    assert.doesNotMatch(job.error, /private detail/);
   } finally {
     t.close();
   }
