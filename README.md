@@ -4,7 +4,7 @@
 
 Collect the public documentation your project needs, search it locally, and let your coding assistant retrieve passages with source URLs and revision history through MCP.
 
-[Website](https://sift-docs.alx21.chatgpt.site/) · [Download 1.0.4](https://github.com/agammann/sift/releases/download/v1.0.4/sift-local-1.0.4.tgz) · [Getting started](docs/GETTING_STARTED.md) · [MCP setup](docs/MCP.md)
+[Website](https://sift-docs.alx21.chatgpt.site/) · [Download 1.0.5](https://github.com/agammann/sift/releases/download/v1.0.5/sift-local-1.0.5.tgz) · [Getting started](docs/GETTING_STARTED.md) · [MCP setup](docs/MCP.md)
 
 ## What Sift does
 
@@ -12,24 +12,24 @@ Collect the public documentation your project needs, search it locally, and let 
 2. **Inspect:** search retained pages, open their original sources, compare refresh outcomes, and read previous revisions.
 3. **Connect:** expose selected collections to a local coding assistant through five read only MCP tools.
 
-Sift 1.0.4 is a local application for one user. Your collections live in a SQLite database on your computer. No Sift account, model API key, paid service, or telemetry is required. Current immutable archives and checksums are available from GitHub Releases. The companion website retains versioned downloads; the application runs on your machine.
+Sift 1.0.5 is a local application for one user. Your collections live in a SQLite database on your computer. No Sift account, model API key, paid service, or telemetry is required. Current immutable archives and checksums are available from GitHub Releases. The companion website retains versioned downloads; the application runs on your machine.
 
 ## Quick start
 
 Requires **Node.js 24.15 or later within Node 24, or 26.13.1 or later within Node 26**. Select a supported release line on the [official download page](https://nodejs.org/en/download), then open a new terminal and check `node --version`. Other major versions are unsupported. The release workflow checks source and the same Linux-built archive on Windows, Ubuntu 22.04 and macOS at both supported Node floors. The browser walkthrough has been exercised on Windows; see the [v1 contract](docs/V1.md) and dated [verification record](docs/verification-v1.md) for scope. The older published 1.0.2 archive supports Node 24 only.
 
-1. Download the [Sift archive](https://github.com/agammann/sift/releases/download/v1.0.4/sift-local-1.0.4.tgz) and [SHA256 checksum](https://github.com/agammann/sift/releases/download/v1.0.4/sift-local-1.0.4.tgz.sha256).
-2. Put the archive in a new folder you will keep, and open a terminal in that folder. See the [installation guide](docs/GETTING_STARTED.md) for checksum commands and Windows instructions.
+1. Download the [Sift archive](https://github.com/agammann/sift/releases/download/v1.0.5/sift-local-1.0.5.tgz) and [SHA256 checksum](https://github.com/agammann/sift/releases/download/v1.0.5/sift-local-1.0.5.tgz.sha256).
+2. Put both files in a new folder and open a terminal there. [Verify the checksum](docs/GETTING_STARTED.md) before extracting the archive.
 3. Extract and start Sift:
 
 ```sh
-tar -xzf sift-local-1.0.4.tgz
+tar -xzf sift-local-1.0.5.tgz
 node package/dist/cli.js version
 node package/dist/cli.js doctor
 node package/dist/cli.js start
 ```
 
-Expect `Sift 1.0.4`, a doctor result with `"ok": true`, and a startup message containing `http://127.0.0.1:4587`.
+Expect `Sift 1.0.5`, a doctor result with `"ok": true`, and a startup message containing `http://127.0.0.1:4587`.
 
 4. Open **http://127.0.0.1:4587** in your browser. Keep the terminal running. Press **Ctrl+C** to stop.
 
@@ -41,11 +41,9 @@ If you prefer a `sift` command, the [installation guide](docs/GETTING_STARTED.md
 
 ## Your first collection
 
-For offline practice, [build this checkout](CONTRIBUTING.md). The published 1.0.4 archive lacks the sample.
-Create a collection, choose **Import offline sample**
-in **Sources**, then search for `retry delay`. The fictional Example SDK guide says
-500 milliseconds. Refresh reads the same bundled page without network access.
-Try `quasar` for zero matches. Search shows refresh errors for the selected sources alongside any saved matches. Open **Sources → Inspect** for page details.
+Choose **Create your first collection**, name it, then choose **Import offline sample** in **Sources**. In **Search**, try `retry delay`. The fictional Example SDK guide says 500 milliseconds. Refresh reads the bundled page without network access. See the [offline walkthrough](docs/GETTING_STARTED.md#try-the-offline-sample) for details.
+
+For a collection of public documentation, follow these steps.
 
 1. Choose **Create your first collection** and give it a name.
 2. Choose **Add source**. Enter a public documentation **Start URL** and matching **Allowed paths**, such as `/docs`. Use commas for multiple paths.

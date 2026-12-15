@@ -4,7 +4,7 @@ Generated from the exact installed dependency tree, including development tools.
 
 The retired Unicode source browser link keeps its original visible text and points to the current Unicode tools repository.
 
-## @esbuild/win32-x64@0.28.2
+## @esbuild/linux-x64@0.28.2
 
 Declared license: "MIT"
 
@@ -107,7 +107,7 @@ SOFTWARE.
 
 
 
-## @oxc-project/types@0.156.0
+## @oxc-project/types@0.160.0
 
 Declared license: "MIT"
 
@@ -139,7 +139,7 @@ SOFTWARE.
 
 
 
-## @rolldown/binding-win32-x64-msvc@1.2.19
+## @rolldown/binding-linux-x64-gnu@1.3.4
 
 Declared license: "MIT"
 
@@ -362,7 +362,7 @@ LICENSE
 
 
 
-## @types/node@26.6.6
+## @types/node@26.6.11
 
 Declared license: "MIT"
 
@@ -548,7 +548,7 @@ LICENSE
 
 
 
-## @typescript/typescript-win32-x64@7.0.2
+## @typescript/typescript-linux-x64@7.0.2
 
 Declared license: "Apache-2.0"
 
@@ -3998,7 +3998,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## lightningcss-win32-x64-msvc@1.33.0
+## lightningcss-linux-x64-gnu@1.33.0
 
 Declared license: "MPL-2.0"
 
@@ -6881,7 +6881,7 @@ SOFTWARE.
 
 
 
-## postcss@8.5.33
+## postcss@8.5.34
 
 Declared license: "MIT"
 
@@ -7346,7 +7346,7 @@ THE SOFTWARE.
 
 
 
-## robots-parser@3.0.1
+## robots-parser@3.1.2
 
 Declared license: "MIT"
 
@@ -7377,7 +7377,7 @@ THE SOFTWARE.
 
 
 
-## rolldown@1.2.19
+## rolldown@1.3.4
 
 Declared license: "MIT"
 
@@ -9094,7 +9094,7 @@ THE SOFTWARE.
 
 
 
-## vite@8.3.8
+## vite@8.4.0
 
 Declared license: "MIT"
 
@@ -9424,6 +9424,33 @@ Repository: https://github.com/cacjs/cac
 > The MIT License (MIT)
 > 
 > Copyright (c) EGOIST <0x142857@gmail.com> (https://github.com/egoist)
+> 
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+> 
+> The above copyright notice and this permission notice shall be included in
+> all copies or substantial portions of the Software.
+> 
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+> THE SOFTWARE.
+> 
+> ---
+> 
+> src/mri.ts is forked from mri (https://github.com/lukeed/mri),
+> distributed under the following license:
+> 
+> The MIT License (MIT)
+> 
+> Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
 > 
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal

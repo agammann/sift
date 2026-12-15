@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5
+
+Adds a first-collection walkthrough with a fictional Example SDK guide you can import, refresh and search offline. Search and the document view label the sample as fictional. Search also shows refresh errors for the selected sources alongside any saved matches.
+
+Updates robots-parser to 3.1.2 and pins both Cheerio selector paths to css-what 8.1.0.
+
 ## 1.0.4
 
 Updates the bundled `cross-spawn` dependency to 7.1.1, which clears the current audit advisories inherited through the MCP SDK. Refreshes the exact dependency notices and keeps application behavior and supported Node versions unchanged.
