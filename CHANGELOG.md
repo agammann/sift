@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6
+
+Keeps horizontal scrolling inside the Sources table on narrow screens. The Actions column retains its screen reader label, and keyboard users can still reach Inspect and Refresh.
+
 ## 1.0.5
 
 Adds a first-collection walkthrough with a fictional Example SDK guide you can import, refresh and search offline. Search and the document view label the sample as fictional. Search also shows refresh errors for the selected sources alongside any saved matches.
