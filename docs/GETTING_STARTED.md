@@ -73,6 +73,9 @@ Open **http://127.0.0.1:4587**. Use that exact address, including `127.0.0.1`. K
 
 1. Choose **Create your first collection**, enter a name, and choose **Create collection**.
 2. In **Sources**, choose **Import offline sample**. Sift loads one fictional Example SDK guide. **Refresh** reads the same bundled page without contacting a website.
+
+   <img src="import-offline-sample.png" width="608" alt="The Import offline sample button below the Documentation sources heading.">
+
 3. Open **Search**, enter `retry delay`, and choose **Search**. Open the result to check the delay of 500 milliseconds. The result and document identify the example as fictional. There is no external page to open.
 4. Close the document and search for `quasar`. Expect **No matching passages**.
 

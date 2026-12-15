@@ -35,7 +35,11 @@ Expect `Sift 1.0.6`, a doctor result with `"ok": true`, and a startup message co
 
 ## Your first collection
 
-Choose **Create your first collection**, name it, then choose **Import offline sample** in **Sources**. In **Search**, try `retry delay`. The fictional Example SDK guide says 500 milliseconds. Refresh reads the bundled page without network access. See the [offline walkthrough](docs/GETTING_STARTED.md#try-the-offline-sample) for details.
+Choose **Create your first collection**, name it, then choose **Import offline sample** in **Sources**.
+
+<img src="docs/import-offline-sample.png" width="608" alt="The Import offline sample button below the Documentation sources heading.">
+
+In **Search**, try `retry delay`. The fictional Example SDK guide says 500 milliseconds. Refresh reads the bundled page without network access. See the [offline walkthrough](docs/GETTING_STARTED.md#try-the-offline-sample) for details.
 
 ### Restart Sift
 
