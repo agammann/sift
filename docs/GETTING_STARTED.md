@@ -69,14 +69,6 @@ Doctor creates the default workspace on first use. Stop any existing management 
 
 Open **http://127.0.0.1:4587**. Use that exact address, including `127.0.0.1`. Keep the terminal open while using the interface. Ctrl+C stops the management process. Closing a browser tab does not stop it.
 
-To return later, open a terminal in the same folder and run only:
-
-```sh
-node package/dist/cli.js start
-```
-
-You do not need to extract the archive or recreate collections each time. Data lives separately from the application folder; see [data locations and backups](OPERATIONS.md#data-location).
-
 ## Try the offline sample
 
 1. Choose **Create your first collection**, enter a name, and choose **Create collection**.
@@ -90,7 +82,7 @@ If a refresh fails, **Search** shows the error for sources matching your filters
 
 This uses Example Domain to check the workflow with one public page. It is a small smoke check, not a documentation quality benchmark.
 
-1. Choose **Create your first collection** and name it `Getting started`.
+1. Choose **New collection** (or **Create your first collection** if you skipped the sample) and name it `Getting started`.
 2. Choose **Add source** and fill in:
 
 | Field | Value |
@@ -111,6 +103,10 @@ This uses Example Domain to check the workflow with one public page. It is a sma
 Next, add your actual documentation as a separate source. **Allowed paths** are path prefixes on the Start URL's exact origin: `/docs` includes `/docs/start`, but not `/documentation`. Use `/docs, /guides` for multiple prefixes. The Start URL must itself be within one of those paths. Private addresses, sign in pages, and content rendered only by JavaScript are unsupported.
 
 Version labels describe what you know about the source; Sift does not infer versions. Search matches all query words, so begin with a short query. Refresh is manual.
+
+## Restart Sift
+
+To return later, open a terminal in the same folder and run `node package/dist/cli.js start`. Your collections are saved separately from the application folder. See [data locations and backups](OPERATIONS.md#data-location).
 
 ## Optional: install the sift command
 

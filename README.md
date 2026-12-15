@@ -33,19 +33,21 @@ Expect `Sift 1.0.5`, a doctor result with `"ok": true`, and a startup message co
 
 4. Open **http://127.0.0.1:4587** in your browser. Keep the terminal running. Press **Ctrl+C** to stop.
 
+## Your first collection
+
+Choose **Create your first collection**, name it, then choose **Import offline sample** in **Sources**. In **Search**, try `retry delay`. The fictional Example SDK guide says 500 milliseconds. Refresh reads the bundled page without network access. See the [offline walkthrough](docs/GETTING_STARTED.md#try-the-offline-sample) for details.
+
+### Restart Sift
+
 The archive includes the built interface and backend. This quick start requires neither cloning the repository nor installing development dependencies. To start Sift next time, run `node package/dist/cli.js start` from the same folder. Collections persist between runs.
 
 ### Install the packaged release
 
 If you prefer a `sift` command, the [installation guide](docs/GETTING_STARTED.md#optional-install-the-sift-command) covers installation with npm. The downloadable `.tgz` is the release package; Sift is not published to the npm registry.
 
-## Your first collection
+## Collect public documentation
 
-Choose **Create your first collection**, name it, then choose **Import offline sample** in **Sources**. In **Search**, try `retry delay`. The fictional Example SDK guide says 500 milliseconds. Refresh reads the bundled page without network access. See the [offline walkthrough](docs/GETTING_STARTED.md#try-the-offline-sample) for details.
-
-For a collection of public documentation, follow these steps.
-
-1. Choose **Create your first collection** and give it a name.
+1. Choose **New collection** (or **Create your first collection** if you skipped the sample) and give it a name.
 2. Choose **Add source**. Enter a public documentation **Start URL** and matching **Allowed paths**, such as `/docs`. Use commas for multiple paths.
 3. Choose **Save source**, then **Refresh**. Saving alone does not fetch pages. Use **Inspect** to see outcomes and warnings.
 4. Open **Search** and try a word you know appears on a collected page. Open a result to read the retained revision and source details.
