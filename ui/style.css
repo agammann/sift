@@ -216,6 +216,8 @@ header button {
   margin: 2px 0 0;
 }
 .table-wrap {
+  /* Keep the absolute, screen-reader-only Actions label inside this scroller. */
+  position: relative;
   overflow: auto;
   border: 1px solid var(--line);
   border-radius: 6px;

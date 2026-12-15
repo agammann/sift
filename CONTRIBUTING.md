@@ -6,7 +6,7 @@ Use this guide to build Sift from source. To use the packaged application, start
 
 ## Set up a checkout
 
-Requires Git, Node.js 24.15 or later within Node 24 or 26.13.1 or later within Node 26, and **pnpm 11.19.0**. The 1.0.5 archive supports the same Node 24/26 ranges; the older published 1.0.2 archive supports Node 24 only. Verify `node --version` first. If pnpm is not installed, install that exact version with `npm install --global pnpm@11.19.0`, then reopen the terminal. On Windows, `npm.cmd` and `pnpm.cmd` can be used if PowerShell blocks script shims.
+Requires Git, Node.js 24.15 or later within Node 24 or 26.13.1 or later within Node 26, and **pnpm 11.19.0**. The 1.0.6 archive supports the same Node 24/26 ranges; the older published 1.0.2 archive supports Node 24 only. Verify `node --version` first. If pnpm is not installed, install that exact version with `npm install --global pnpm@11.19.0`, then reopen the terminal. On Windows, `npm.cmd` and `pnpm.cmd` can be used if PowerShell blocks script shims.
 
 ```sh
 git clone https://github.com/agammann/sift.git
@@ -49,6 +49,8 @@ Generated `dist/`, `node_modules/`, `artifacts/`, and local workspace data are i
 ## Check a change
 
 Run the build and tests for application changes. For documentation changes, check command names against the CLI, verify relative links and relevant external destinations, and try any revised setup steps in a disposable workspace. Add a focused regression test when fixing behavior; avoid tests that only restate an implementation.
+
+For the optional Sources layout regression, use Python with Playwright and Chromium installed. Leave port 4587 free. After building, run `python tests/sources_layout.py`, or pass the path to an extracted `package/dist/cli.js` as its argument. The check uses a temporary database and the offline sample at 320, 360 and 1366 pixels.
 
 The test suite injects network fixtures. Production has no option that permits private network targets or disables collection isolation. Preserve those boundaries and keep the MCP tools read only. See [Architecture](docs/ARCHITECTURE.md).
 

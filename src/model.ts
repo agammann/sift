@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
 
-export const VERSION = "1.0.5";
+export const VERSION = "1.0.6";
 export const id = () => randomUUID();
 export const now = () => new Date().toISOString();
 export class SiftError extends Error {
