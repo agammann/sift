@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7
+
+Closing a document now restores your search query, filters and results. If a search finds no matches, Sift may suggest a shorter query. It runs the suggestion only when you select it.
+
 ## 1.0.6
 
 Keeps horizontal scrolling inside the Sources table on narrow screens. The Actions column retains its screen reader label, and keyboard users can still reach Inspect and Refresh.
