@@ -33,6 +33,36 @@ def check_sources(page):
             assert page.evaluate("window.scrollX") == 0
 
 
+def check_search(page):
+    page.get_by_role("navigation", name="Collection views").get_by_role("button", name="Search").click()
+    query = page.get_by_label("Search documentation")
+    source = page.get_by_label("Source filter")
+    selected = source.select_option(index=1)[0]
+    query.fill("retry delay")
+    query.press("Enter")
+    results = page.locator(".results")
+    expect(results).to_contain_text("500 milliseconds")
+    results.get_by_role("button", name="Example SDK guide").first.click()
+    expect(query).not_to_be_visible()
+    page.get_by_role("button", name="Close document").click()
+    expect(query).to_have_value("retry delay")
+    expect(source).to_have_value(selected)
+    expect(results).to_contain_text("500 milliseconds")
+
+    for wording, suggested in (("retry delays", "retry delay"),
+                               ("What is the retry delay?", "retry delay"),
+                               ("How long is the retry delay?", "retry delay"),
+                               ("What are the retries?", "retry")):
+        query.fill(wording)
+        query.press("Enter")
+        expect(page.get_by_text("No matching passages")).to_be_visible()
+        expect(query).to_have_value(wording)
+        page.get_by_role("button", name=f"Try “{suggested}”", exact=True).click()
+        expect(query).to_have_value(suggested)
+        expect(results).to_contain_text("500 milliseconds")
+        expect(source).to_have_value(selected)
+
+
 if __name__ == "__main__":
     cli = Path(sys.argv[1] if len(sys.argv) > 1 else "dist/cli.js").resolve()
     origin = "http://127.0.0.1:4587"
@@ -50,6 +80,7 @@ if __name__ == "__main__":
                 page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
                 page.goto(origin)
                 check_sources(page)
+                check_search(page)
                 browser.close()
             finally:
                 server.terminate()

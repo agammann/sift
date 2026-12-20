@@ -214,14 +214,25 @@ function App() {
                 </button>
               ))}
             </nav>
-            {doc ? (
+            {doc && (
               <Document
                 doc={doc}
                 onClose={() => setDoc(null)}
                 load={read}
                 act={act}
               />
-            ) : tab === "Sources" ? (
+            )}
+            {tab === "Search" ? (
+              <div hidden={!!doc}>
+                <Search
+                  key={cid}
+                  cid={cid}
+                  sources={sources}
+                  act={act}
+                  read={(id, rid) => void act(() => read(id, rid))}
+                />
+              </div>
+            ) : doc ? null : tab === "Sources" ? (
               <Sources
                 cid={cid}
                 sources={sources}
@@ -230,13 +241,6 @@ function App() {
                 showForm={showForm}
                 setShowForm={setShowForm}
                 read={(id) => void act(() => read(id))}
-              />
-            ) : tab === "Search" ? (
-              <Search
-                cid={cid}
-                sources={sources}
-                act={act}
-                read={(id, rid) => void act(() => read(id, rid))}
               />
             ) : tab === "Changes" ? (
               <Changes

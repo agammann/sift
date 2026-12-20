@@ -3,6 +3,22 @@ import { api, date } from "./api.js";
 import { Button, Empty, Markdown, HeadingLabel } from "./components.js";
 import { sample } from "../src/sample.js";
 import type { Source } from "../src/model.js";
+// Offer a separate query after a miss. Never silently drop required terms.
+function suggestQuery(query: string) {
+  const words = query.trim().replace(/\?$/, "").trim().replace(/\s+/g, " ");
+  const shorter = words
+    .replace(/^(?:what (?:is|are)|how long is|what['’]s) (?:the )?/i, "")
+    .split(" ")
+    .map((word) => {
+      if (!/^[a-z]{4,}$/.test(word) || word === "https") return word;
+      if (/[^aeiou]ies$/.test(word)) return word.slice(0, -3) + "y";
+      if (/(?:sses|ches|shes|xes)$/.test(word)) return word.slice(0, -2);
+      return word.replace(/([^siu])s$/, "$1");
+    })
+    .join(" ");
+  return shorter !== words ? shorter : "";
+}
+
 export function Search({
   cid,
   sources,
@@ -18,14 +34,10 @@ export function Search({
     [sid, setSid] = useState(""),
     [version, setVersion] = useState(""),
     [result, setResult] = useState<any>(null);
-  useEffect(() => {
-    setResult(null);
-    setSid("");
-    setVersion("");
-  }, [cid]);
-  async function search(cursor?: string) {
+  const suggestion = result?.results.length === 0 ? suggestQuery(q) : "";
+  async function search(cursor?: string, query = q) {
     const p = new URLSearchParams({
-      q,
+      q: query,
       ...(sid ? { source_id: sid } : {}),
       ...(version ? { version } : {}),
       ...(cursor ? { cursor } : {}),
@@ -52,7 +64,10 @@ export function Search({
           maxLength={500}
           placeholder="Search words, APIs or concepts…"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setResult(null);
+          }}
         />
         <Button primary type="submit">
           Search
@@ -177,7 +192,18 @@ export function Search({
         </div>
       ) : (
         <Empty title="No matching passages">
-          No matches in saved pages. Try fewer words or remove filters.
+          No matches in saved pages. Try fewer words or remove filters.{" "}
+          {suggestion && (
+            <button
+              className="text-button"
+              onClick={() => {
+                setQ(suggestion);
+                void act(() => search(undefined, suggestion));
+              }}
+            >
+              Try “{suggestion}”
+            </button>
+          )}
         </Empty>
       )}
     </>
