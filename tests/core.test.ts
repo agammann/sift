@@ -747,3 +747,26 @@ test("offline sample refresh and search distinguish no matches from DNS failure"
     t.close();
   }
 });
+
+test("document pages preserve Unicode and reach beyond one million characters", () => {
+  const t = setup();
+  try {
+    const text = "a".repeat(99) + "🎯" + " guide".repeat(170000);
+    const page = extract(`<main><p>${text}</p></main>`, t.source.url, t.source);
+    t.store.savePage(t.source, t.source.url, page, {});
+    const request = {
+      collection_id: t.c.id,
+      document_id: t.store.documents(t.source.id)[0].id,
+    };
+    let part = t.store.read({ ...request, max_chars: 100 });
+    assert.equal(part.content, "a".repeat(99));
+    let full = part.content;
+    while (part.next_cursor) {
+      part = t.store.read({ ...request, cursor: part.next_cursor });
+      full += part.content;
+    }
+    assert.equal(full, page.content);
+  } finally {
+    t.close();
+  }
+});

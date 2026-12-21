@@ -526,9 +526,11 @@ export class Store {
         404,
       );
     const fingerprint = `${a.document_id}:${rid}`,
-      offset = decodeCursor(a.cursor, fingerprint);
-    if (offset > r.content.length)
-      throw new SiftError("invalid_cursor", "Cursor exceeds document length.");
+      offset = decodeCursor(a.cursor, fingerprint, r.content.length);
+    let end = Math.min(offset + a.max_chars, r.content.length);
+    // Keep both UTF-16 code units of a supplementary character on one page.
+    if (end < r.content.length && /[\uD800-\uDBFF]/.test(r.content[end - 1]))
+      end--;
     return {
       status: "ok",
       ...doc,
@@ -540,12 +542,9 @@ export class Store {
       headings: JSON.parse(r.headings),
       warnings: JSON.parse(r.warnings),
       freshness: freshness(doc),
-      content: r.content.slice(offset, offset + a.max_chars),
+      content: r.content.slice(offset, end),
       total_chars: r.content.length,
-      next_cursor:
-        offset + a.max_chars < r.content.length
-          ? encodeCursor(offset + a.max_chars, fingerprint)
-          : null,
+      next_cursor: end < r.content.length ? encodeCursor(end, fingerprint) : null,
       revisions: this.all(
         "SELECT id,hash,fetched_at FROM revisions WHERE document_id=? ORDER BY fetched_at DESC,rowid DESC",
         doc.id,
@@ -736,7 +735,11 @@ function encodeCursor(offset: number, fingerprint: string) {
     "base64url",
   );
 }
-function decodeCursor(cursor: string | undefined, fingerprint: string) {
+function decodeCursor(
+  cursor: string | undefined,
+  fingerprint: string,
+  maxOffset = 1000000,
+) {
   if (!cursor) return 0;
   try {
     const c = JSON.parse(Buffer.from(cursor, "base64url").toString());
@@ -744,7 +747,7 @@ function decodeCursor(cursor: string | undefined, fingerprint: string) {
       c.fingerprint !== fingerprint ||
       !Number.isSafeInteger(c.offset) ||
       c.offset < 0 ||
-      c.offset > 1000000
+      c.offset > maxOffset
     )
       throw 0;
     return c.offset;
