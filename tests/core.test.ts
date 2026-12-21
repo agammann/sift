@@ -52,6 +52,22 @@ function setup() {
     },
   };
 }
+test("list_changes compares UTC cutoffs at the stored precision", () => {
+  const t = setup();
+  try {
+    t.store.change(t.source, null, "added");
+    t.store.run("UPDATE changes SET checked_at='2026-01-01T12:00:00.123Z'");
+    const count = (since: string) =>
+      t.store.changes({ collection_id: t.c.id, since }).changes.length;
+    assert.equal(count("2026-01-01T12:00:00Z"), 1);
+    assert.equal(count("2026-01-01T12:00:00.1Z"), 1);
+    assert.equal(count("2026-01-01T12:00:00.123Z"), 1);
+    assert.equal(count("2026-01-01T12:00:00.1231Z"), 0);
+    assert.equal(count("2026-01-01T12:00:00.124Z"), 0);
+  } finally {
+    t.close();
+  }
+});
 test("oversized source headings cannot amplify stored or rebuilt indexes", () => {
   const t = setup();
   try {

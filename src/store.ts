@@ -467,17 +467,13 @@ export class Store {
         row.heading,
         row.passage,
       ]);
-      const existing = unique.get(key);
-      if (existing) {
-        if (!existing.aliases.includes(row.original_url))
-          existing.aliases.push(row.original_url);
-      } else
+      if (!unique.has(key))
         unique.set(key, {
           ...row,
           document_id: row.id,
           revision_id: row.current_revision,
           source_url: row.original_url,
-          aliases: [row.original_url],
+          aliases: [], // Filled from all active documents after pagination.
           freshness: freshness(row),
           warnings: JSON.parse(row.warnings),
           passage: row.passage.slice(0, 5000),
@@ -560,13 +556,19 @@ export class Store {
   changes(raw: z.input<typeof changesSchema>) {
     const a = changesSchema.parse(raw);
     this.collection(a.collection_id);
+    // checked_at is UTC with three fractional digits. Round inclusive cutoffs up.
+    const since = a.since
+      ? new Date(
+          Date.parse(a.since) + (/\.\d{3}\d*[1-9]/.test(a.since) ? 1 : 0),
+        ).toISOString()
+      : null;
     const fp = `${a.collection_id}:${a.since || ""}`;
     const offset = decodeCursor(a.cursor, fp);
     const rows = this.all(
       "SELECT ch.*,s.name source_name,s.version FROM changes ch JOIN sources s ON s.id=ch.source_id WHERE ch.collection_id=? AND (? IS NULL OR ch.checked_at>=?) ORDER BY ch.id DESC LIMIT ? OFFSET ?",
       a.collection_id,
-      a.since || null,
-      a.since || null,
+      since,
+      since,
       a.limit + 1,
       offset,
     );
