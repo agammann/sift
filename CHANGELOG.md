@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.8
+
+Fixes `list_changes` filtering when the UTC `since` timestamp omits or shortens the fractional seconds. An exact millisecond still includes the event. A cutoff even a fraction of a millisecond later excludes it, including at the end of year 9999.
+
+Search now collects aliases once per returned passage. Each active URL for the same content within a source still appears once.
+
 ## 1.0.7
 
 Closing a document now restores your search query, filters and results. If a search finds no matches, Sift may suggest a shorter query. It runs the suggestion only when you select it.

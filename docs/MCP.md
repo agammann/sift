@@ -42,7 +42,7 @@ On October 2, 2026, Codex app-server 0.159.2 on Windows launched the extracted 0
 | Built in test passes, assistant fails | The test uses Sift's own paths. Check the assistant's saved configuration, machine, and filesystem access. |
 | Terminal appears to wait after launching mcp | Stdio waits for a protocol client. Use the assistant or Test MCP connection instead of typing into it. |
 
-Sift 1.0.7 uses the official MCP TypeScript SDK 1.32.2. API references: [server](https://ts.sdk.modelcontextprotocol.io/server) and [client](https://ts.sdk.modelcontextprotocol.io/client).
+Sift 1.0.8 uses the official MCP TypeScript SDK 1.32.2. API references: [server](https://ts.sdk.modelcontextprotocol.io/server) and [client](https://ts.sdk.modelcontextprotocol.io/client).
 
 ## Tool contract
 
@@ -55,6 +55,8 @@ Sift 1.0.7 uses the official MCP TypeScript SDK 1.32.2. API references: [server]
 | `list_changes` | collection_id, optional since/limit/cursor | Added, changed, restored, failed-check and confirmed-unavailable events |
 
 Outputs contain both protocol text content and `structuredContent`, matching the declared output schema. Successful results use `{ok:true,data:{...}}`. Controlled tool errors use `isError:true` and `{ok:false,error:{code,message}}`. Invalid schema inputs are rejected by the SDK; no matches return `status: "no_matches"`, which is not an internal error. Missing or expired revisions use `missing_content`.
+
+`list_changes` includes events at or after the UTC `since` timestamp. For example, an event stored at `2026-01-01T12:00:00.123Z` matches `2026-01-01T12:00:00.123000Z`, but a cutoff of `2026-01-01T12:00:00.1231Z` excludes it.
 
 Search uses AND semantics for at most 30 Unicode words/numbers, not raw SQLite query syntax. Limits: 20 search results, 5,000 characters per passage, 2,000 ranked candidates; document reads default to 12,000 and max out at 20,000 characters; change pages have at most 100 entries. Cursors bind to their request/document revision and reject malformed values. Search/change pagination can shift if the database changes between requests; document pagination binds to an immutable retained revision.
 
