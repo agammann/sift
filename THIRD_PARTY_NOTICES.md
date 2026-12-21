@@ -2476,7 +2476,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## entities@6.0.1
+## entities@7.0.1
 
 Declared license: "BSD-2-Clause"
 
@@ -2497,7 +2497,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## entities@7.0.1
+## entities@9.0.0
 
 Declared license: "BSD-2-Clause"
 
@@ -6681,7 +6681,7 @@ THE SOFTWARE.
 
 
 
-## parse5@7.3.0
+## parse5@8.1.1
 
 Declared license: "MIT"
 
