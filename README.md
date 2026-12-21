@@ -6,6 +6,8 @@ Collect the public documentation your project needs, search it locally, and let 
 
 [Website](https://sift-docs.alx21.chatgpt.site/) · [Download 1.0.7](https://github.com/agammann/sift/releases/download/v1.0.7/sift-local-1.0.7.tgz) · [Getting started](docs/GETTING_STARTED.md) · [MCP setup](docs/MCP.md)
 
+Search the built-in sample for `retry delay`. The [matching passage](https://github.com/agammann/sift/blob/e74eacd37e2446a3cb8032b575190f27161ef7c6/src/sample.ts#L21-L25) gives you the answer and its context in one place. The client waits **500 milliseconds** between attempts and tries up to **three times**.
+
 ## What Sift does
 
 1. **Collect:** choose public documentation URLs, allowed paths, and optional version labels. Refresh manually when you need new content.
@@ -39,7 +41,7 @@ Choose **Create your first collection**, name it, then choose **Import offline s
 
 <img src="docs/import-offline-sample.png" width="608" alt="The Import offline sample button below the Documentation sources heading.">
 
-In **Search**, try `retry delay`. The fictional Example SDK guide says 500 milliseconds. Refresh reads the bundled page without network access. See the [offline walkthrough](docs/GETTING_STARTED.md#try-the-offline-sample) for details.
+In **Search**, try `retry delay`. Refresh reads the bundled page without network access. See the [offline walkthrough](docs/GETTING_STARTED.md#try-the-offline-sample) for details.
 
 ### Restart Sift
 
