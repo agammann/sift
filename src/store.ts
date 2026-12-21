@@ -556,16 +556,13 @@ export class Store {
   changes(raw: z.input<typeof changesSchema>) {
     const a = changesSchema.parse(raw);
     this.collection(a.collection_id);
-    // checked_at is UTC with three fractional digits. Round inclusive cutoffs up.
-    const since = a.since
-      ? new Date(
-          Date.parse(a.since) + (/\.\d{3}\d*[1-9]/.test(a.since) ? 1 : 0),
-        ).toISOString()
-      : null;
+    const since = a.since ? new Date(a.since).toISOString() : null;
+    // Exclude the truncated millisecond only if the cutoff falls strictly after it.
+    const comparison = a.since && /\.\d{3}0*[1-9]/.test(a.since) ? ">" : ">=";
     const fp = `${a.collection_id}:${a.since || ""}`;
     const offset = decodeCursor(a.cursor, fp);
     const rows = this.all(
-      "SELECT ch.*,s.name source_name,s.version FROM changes ch JOIN sources s ON s.id=ch.source_id WHERE ch.collection_id=? AND (? IS NULL OR ch.checked_at>=?) ORDER BY ch.id DESC LIMIT ? OFFSET ?",
+      `SELECT ch.*,s.name source_name,s.version FROM changes ch JOIN sources s ON s.id=ch.source_id WHERE ch.collection_id=? AND (? IS NULL OR ch.checked_at ${comparison} ?) ORDER BY ch.id DESC LIMIT ? OFFSET ?`,
       a.collection_id,
       since,
       since,

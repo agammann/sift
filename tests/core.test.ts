@@ -62,8 +62,13 @@ test("list_changes compares UTC cutoffs at the stored precision", () => {
     assert.equal(count("2026-01-01T12:00:00Z"), 1);
     assert.equal(count("2026-01-01T12:00:00.1Z"), 1);
     assert.equal(count("2026-01-01T12:00:00.123Z"), 1);
+    assert.equal(count("2026-01-01T12:00:00.123000Z"), 1);
     assert.equal(count("2026-01-01T12:00:00.1231Z"), 0);
     assert.equal(count("2026-01-01T12:00:00.124Z"), 0);
+
+    t.store.run("UPDATE changes SET checked_at='9999-12-31T23:59:59.999Z'");
+    assert.equal(count("9999-12-31T23:59:59.999Z"), 1);
+    assert.equal(count("9999-12-31T23:59:59.999999Z"), 0);
   } finally {
     t.close();
   }
