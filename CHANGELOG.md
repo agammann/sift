@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.9
+
+`read_document` now pages past one million characters and keeps UTF-16 surrogate pairs together at page boundaries.
+
 ## 1.0.8
 
 Fixes `list_changes` filtering when the UTC `since` timestamp omits or shortens the fractional seconds. An exact millisecond still includes the event. A cutoff even a fraction of a millisecond later excludes it, including at the end of year 9999.

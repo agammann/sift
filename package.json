@@ -1,6 +1,6 @@
 {
   "name": "sift-local",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Clean documentation. Clear sources. Local documentation collections and read-only MCP access.",
   "type": "module",
   "private": true,
