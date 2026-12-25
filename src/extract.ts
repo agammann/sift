@@ -1,4 +1,11 @@
-import { load } from "cheerio";
+import { DomUtils } from "htmlparser2";
+import {
+  parseHtml,
+  innerHtml,
+  documentElements,
+  firstDocumentElement,
+  descendants,
+} from "./html.js";
 import Turndown from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 import { createHash } from "node:crypto";
@@ -7,12 +14,19 @@ import type { Source } from "./model.js";
 import { SiftError } from "./model.js";
 
 export function extract(html: string, url: string, source: Source) {
-  const $ = load(html);
+  const document = parseHtml(html);
   const warnings: string[] = [];
   const title =
-    $("h1").first().text().trim() || $("title").first().text().trim() || url;
-  const language = $("html").attr("lang") || null;
-  const canonicalCandidate = $('link[rel="canonical"]').attr("href");
+    DomUtils.textContent(firstDocumentElement("h1", document) ?? []).trim() ||
+    DomUtils.textContent(
+      firstDocumentElement("title", document) ?? [],
+    ).trim() ||
+    url;
+  const language = firstDocumentElement("html", document)?.attribs.lang || null;
+  const canonicalCandidate = firstDocumentElement(
+    'link[rel="canonical"]',
+    document,
+  )?.attribs.href;
   let canonical = url;
   if (canonicalCandidate) {
     try {
@@ -27,46 +41,47 @@ export function extract(html: string, url: string, source: Source) {
     }
   }
   const links: string[] = [];
-  $("a[href]").each((_, a) => {
+  for (const a of documentElements("a[href]", document)) {
     try {
-      links.push(normalizeUrl(new URL($(a).attr("href")!, url).href));
+      links.push(normalizeUrl(new URL(a.attribs.href, url).href));
     } catch {
       /* unsafe or malformed links are excluded */
     }
-  });
-  $(
+  }
+  for (const node of documentElements(
     'script,style,noscript,nav,footer,header,form,iframe,object,embed,svg,[role="navigation"],[role="banner"],[role="contentinfo"],.cookie-banner,.cookie-consent,#cookie-banner,.advertisement,.ads,.sidebar,.toc',
-  ).remove();
-  const main = $("main").first().length
-    ? $("main").first()
-    : $("article").first().length
-      ? $("article").first()
-      : $('[role="main"]').first().length
-        ? $('[role="main"]').first()
-        : $("body");
-  if (main.is("body"))
+    document,
+  ))
+    DomUtils.removeElement(node);
+  const main =
+    firstDocumentElement("main", document) ??
+    firstDocumentElement("article", document) ??
+    firstDocumentElement('[role="main"]', document) ??
+    firstDocumentElement("body", document);
+  if (main?.name === "body")
     warnings.push(
       "No main or article landmark; body extraction may include layout text.",
     );
-  main.find("a").each((_, a) => {
+  for (const a of main ? descendants("a", main) : []) {
     try {
-      const link = new URL($(a).attr("href") || "", url);
+      const link = new URL(a.attribs.href || "", url);
       if (
         !["http:", "https:"].includes(link.protocol) ||
         link.username ||
         link.password
       )
-        $(a).removeAttr("href");
-      else $(a).attr("href", link.href);
+        delete a.attribs.href;
+      else a.attribs.href = link.href;
     } catch {
-      $(a).removeAttr("href");
+      delete a.attribs.href;
     }
-  });
-  main.find("img").remove(); // No remote image loads in the local inspector.
-  const headings = main
-    .find("h1,h2,h3,h4,h5,h6")
-    .map((_, h) => $(h).text().trim())
-    .get();
+  }
+  // No remote image loads in the local inspector.
+  for (const node of main ? descendants("img", main) : [])
+    DomUtils.removeElement(node);
+  const headings = (main ? descendants("h1,h2,h3,h4,h5,h6", main) : []).map(
+    (h) => DomUtils.textContent(h).trim(),
+  );
   const td = new Turndown({
     headingStyle: "atx",
     codeBlockStyle: "fenced",
@@ -89,7 +104,7 @@ export function extract(html: string, url: string, source: Source) {
       return `\n\n${fence}${lang}\n${code.replace(/\n$/, "")}\n${fence}\n\n`;
     },
   });
-  const content = td.turndown(main.html() || "").trim();
+  const content = td.turndown(main ? innerHtml(main) : "").trim();
   if (content.length < 40)
     throw new SiftError(
       "unsupported_content",

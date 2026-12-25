@@ -24,7 +24,12 @@ import http from "node:http";
 import { Markdown, HeadingLabel } from "../ui/components.js";
 import { Search } from "../ui/Retrieval.js";
 import { Connect } from "../ui/Settings.js";
-import { load } from "cheerio";
+import { DomUtils } from "htmlparser2";
+import {
+  parseHtml,
+  documentElements,
+  firstDocumentElement,
+} from "../src/html.js";
 
 function setup() {
   const dir = mkdtempSync(join(tmpdir(), "sift-test-")),
@@ -52,6 +57,42 @@ function setup() {
     },
   };
 }
+test("sitemap indexes preserve scoped nested maps and XML entity decoding", async () => {
+  const t = setup();
+  try {
+    const originalFetch = t.fixture.fetch.bind(t.fixture);
+    t.fixture.fetch = async (url, options) => {
+      const path = new URL(url).pathname;
+      if (path !== "/sitemap.xml" && path !== "/nested.xml")
+        return originalFetch(url, options);
+      assert.ok(options.allowed(url));
+      t.fixture.requests.push({ url, headers: options.headers });
+      const body =
+        path === "/sitemap.xml"
+          ? `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://docs.example.com/nested.xml</loc></sitemap><sitemap><loc>https://outside.example/sitemap.xml</loc></sitemap></sitemapindex>`
+          : `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://docs.example.com/docs/alias?one=1&amp;two=2</loc></url><url><LOC>https://docs.example.com/docs/wrong-case</LOC></url><url><loc>https://outside.example/docs/outside</loc></url></urlset>`;
+      return {
+        status: 200,
+        body,
+        url,
+        headers: { "content-type": "application/xml" },
+      };
+    };
+    await t.crawler.wait(t.crawler.start(t.source.id).id);
+    const requested = t.fixture.requests.map((request) => request.url);
+    assert.ok(requested.includes("https://docs.example.com/nested.xml"));
+    assert.ok(
+      requested.includes("https://docs.example.com/docs/alias?one=1&two=2"),
+    );
+    assert.ok(
+      !requested.some(
+        (url) => url.includes("outside.example") || url.includes("wrong-case"),
+      ),
+    );
+  } finally {
+    t.close();
+  }
+});
 test("list_changes compares UTC cutoffs at the stored precision", () => {
   const t = setup();
   try {
@@ -599,7 +640,9 @@ test("local HTTP origin/host/CSRF enforcement and complete management endpoints"
           read: () => {},
         }),
       );
-      return load(html)(".warning").text();
+      return DomUtils.textContent(
+        documentElements(".warning", parseHtml(html)),
+      );
     };
     t.fixture.phase = "failed";
     await t.crawler.wait(t.crawler.start(t.source.id).id);
@@ -634,7 +677,9 @@ test("copied Connect configuration launches without PATH and targets the selecte
         },
       }),
     );
-    const config = JSON.parse(load(html)("pre").first().text()).mcpServers.sift;
+    const config = JSON.parse(
+      DomUtils.textContent(firstDocumentElement("pre", parseHtml(html)) ?? []),
+    ).mcpServers.sift;
     await client.connect(
       new StdioClientTransport({
         ...config,

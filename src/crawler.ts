@@ -1,5 +1,7 @@
 import robotsParser from "robots-parser";
-import { load } from "cheerio";
+import { selectAll } from "css-select";
+import { parseDocument, DomUtils } from "htmlparser2";
+import type { HtmlNode, HtmlElement } from "./html.js";
 import { sample, sampleTransport } from "./sample.js";
 import { Store } from "./store.js";
 import {
@@ -177,17 +179,19 @@ export class Crawler {
               "sitemap",
               `Sitemap returned HTTP ${response.status}.`,
             );
-          const $ = load(response.body, { xml: true });
-          $("loc").each((_, node) => {
+          const document = parseDocument(response.body, { xmlMode: true });
+          for (const node of selectAll<HtmlNode, HtmlElement>("loc", document, {
+            xmlMode: true,
+          })) {
             if (sitemapEntries++ >= 2000) {
               limited = true;
-              return;
+              continue;
             }
-            const location = $(node).text().trim();
-            if ($(node).parent().is("sitemap")) {
+            const location = DomUtils.textContent(node).trim();
+            if (node.parent?.type === "tag" && node.parent.name === "sitemap") {
               if (sitemaps.length < 5) sitemaps.push(location);
             } else add(location, 0);
-          });
+          }
         } catch (e) {
           if (signal.aborted) throw e;
           this.store.jobOutcome(jid, mapUrl, "sitemap_warning", safeMessage(e));
