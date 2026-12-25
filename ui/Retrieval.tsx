@@ -292,6 +292,13 @@ export function Document({
   load: (id: string, rid?: string, cursor?: string) => Promise<void>;
   act: (f: () => Promise<any>) => Promise<void>;
 }) {
+  const [comparisonId, setComparisonId] = useState("");
+  const [comparison, setComparison] = useState<any>(null);
+  useEffect(() => { setComparison(null); setComparisonId(""); }, [doc.document_id, doc.revision_id]);
+  const compareRevision = async () => {
+    const params = new URLSearchParams({collection_id: doc.collection_id, document_id: doc.document_id, revision_id: comparisonId});
+    setComparison(await api(`/document?${params}`));
+  };
   return (
     <section className="document panel" aria-label="Document inspector">
       <div className="section-heading">
@@ -328,6 +335,28 @@ export function Document({
           ))}
         </select>
       </label>
+      {doc.revisions.length > 1 && (
+        <details>
+          <summary>Compare retained source revisions</summary>
+          <p>Compare available passages and their citation identities. This does not claim an upstream page is current.</p>
+          <label>Other revision <select value={comparisonId} onChange={event => {setComparisonId(event.target.value);setComparison(null);}}>
+            <option value="">Choose another saved revision</option>
+            {doc.revisions.filter((r: any) => r.id !== doc.revision_id).map((r: any) => <option key={r.id} value={r.id}>{date(r.fetched_at)} · {r.id.slice(0,8)}</option>)}
+          </select></label>
+          <Button disabled={!comparisonId} onClick={() => void act(compareRevision)}>Compare saved passages</Button>
+          {comparison && comparison.document_id === doc.document_id && comparison.revision_id === comparisonId && (
+            <div aria-live="polite">
+              <p>{comparison.hash === doc.hash ? "Same content hash." : "Content hash changed. Cite the selected revision, not the other one."} Comparison includes only displayed text sections.</p>
+              <h3>Selected revision {doc.revision_id.slice(0, 8)}</h3>
+              <small>{doc.source_url} · SHA-256 {doc.hash}</small>
+              <Markdown text={doc.content} />
+              <h3>Compared revision {comparison.revision_id.slice(0,8)}</h3>
+              <small>{comparison.source_url} · SHA-256 {comparison.hash}</small>
+              <Markdown text={comparison.content} />
+            </div>
+          )}
+        </details>
+      )}
       <small>SHA-256: {doc.hash}</small>
       <small>Canonical URL: {doc.canonical_url}</small>
       <small>
