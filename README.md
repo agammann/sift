@@ -4,9 +4,9 @@
 
 Collect the public documentation your project needs, search it locally, and let your coding assistant retrieve passages with source URLs and revision history through MCP.
 
-[Website](https://sift-docs.alx21.chatgpt.site/) · [Download 1.0.9](https://github.com/agammann/sift/releases/download/v1.0.9/sift-local-1.0.9.tgz) · [Getting started](docs/GETTING_STARTED.md) · [MCP setup](docs/MCP.md)
+[Website](https://sift-docs.alx21.chatgpt.site/) · [Download local app archive 1.0.9](https://github.com/agammann/sift/releases/download/v1.0.9/sift-local-1.0.9.tgz) · [Getting started](docs/GETTING_STARTED.md) · [MCP setup](docs/MCP.md)
 
-[**Try the `retry delay` search**](https://sift-docs.alx21.chatgpt.site/#example) in your browser. The [matching passage](https://github.com/agammann/sift/blob/e74eacd37e2446a3cb8032b575190f27161ef7c6/src/sample.ts#L21-L25) gives you the answer and its context in one place. The client waits **500 milliseconds** between attempts and tries up to **three times**.
+[**Try the `retry delay` search**](https://sift-docs.alx21.chatgpt.site/#example) in your browser, without installing or downloading anything. The [matching passage](https://github.com/agammann/sift/blob/e74eacd37e2446a3cb8032b575190f27161ef7c6/src/sample.ts#L21-L25) gives you the answer and its context in one place. The client waits **500 milliseconds** between attempts and tries up to **three times**.
 
 ## What Sift does
 
