@@ -4,9 +4,9 @@
 
 Collect the public documentation your project needs, search it locally, and let your coding assistant retrieve passages with source URLs and revision history through MCP.
 
-[Website](https://sift-docs.alx21.chatgpt.site/) · [Download 1.0.9](https://github.com/agammann/sift/releases/download/v1.0.9/sift-local-1.0.9.tgz) · [Getting started](docs/GETTING_STARTED.md) · [MCP setup](docs/MCP.md)
+[Website](https://sift-docs.alx21.chatgpt.site/) · [Download the offline sample](https://github.com/agammann/sift/releases/download/v1.0.9/sift-local-1.0.9.tgz) (included with Sift 1.0.9) · [Getting started](docs/GETTING_STARTED.md) · [MCP setup](docs/MCP.md)
 
-[**Try the `retry delay` search**](https://sift-docs.alx21.chatgpt.site/#example) in your browser. The [matching passage](https://github.com/agammann/sift/blob/e74eacd37e2446a3cb8032b575190f27161ef7c6/src/sample.ts#L21-L25) gives you the answer and its context in one place. The client waits **500 milliseconds** between attempts and tries up to **three times**.
+[**Open the interactive browser demo**](https://sift-docs.alx21.chatgpt.site/#example) and search for `retry delay`. The [matching passage](https://github.com/agammann/sift/blob/e74eacd37e2446a3cb8032b575190f27161ef7c6/src/sample.ts#L21-L25) gives you the answer and its context in one place. The client waits **500 milliseconds** between attempts and tries up to **three times**.
 
 ## What Sift does
 
@@ -41,7 +41,7 @@ Choose **Create your first collection**, name it, then choose **Import offline s
 
 <img src="docs/import-offline-sample.png" width="608" alt="The Import offline sample button below the Documentation sources heading.">
 
-In **Search**, try `retry delay`. Refresh reads the bundled page without network access. See the [offline walkthrough](docs/GETTING_STARTED.md#try-the-offline-sample) for details.
+In **Search**, try `retry delay`. Refresh reads the bundled page without network access. See the [offline walkthrough](docs/GETTING_STARTED.md#download-the-offline-sample) for details.
 
 ### Restart Sift
 
