@@ -62,6 +62,22 @@ def check_search(page):
         expect(results).to_contain_text("500 milliseconds")
         expect(source).to_have_value(selected)
 
+    # Deliver the older search after a newer miss, using the real local API.
+    pending = []
+    page.route("**/search?q=retry+delay*", lambda route: pending.append(route), times=1)
+    query.fill("retry delay")
+    with page.expect_request("**/search?q=retry+delay*"):
+        query.press("Enter")
+    query.fill("quasar")
+    query.press("Enter")
+    expect(page.get_by_text("No matching passages")).to_be_visible()
+    with page.expect_request_finished(lambda r: r == pending[0].request):
+        pending[0].continue_()
+    page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+    expect(query).to_have_value("quasar")
+    expect(page.get_by_text("No matching passages")).to_be_visible()
+    expect(results).to_have_count(0)
+
 
 if __name__ == "__main__":
     cli = Path(sys.argv[1] if len(sys.argv) > 1 else "dist/cli.js").resolve()

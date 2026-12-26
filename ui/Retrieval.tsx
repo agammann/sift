@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { api, date } from "./api.js";
 import { Button, Empty, Markdown, HeadingLabel } from "./components.js";
 import { sample } from "../src/sample.js";
@@ -35,17 +35,28 @@ export function Search({
     [version, setVersion] = useState(""),
     [result, setResult] = useState<any>(null);
   const suggestion = result?.results.length === 0 ? suggestQuery(q) : "";
+  const latestSearch = useRef(0);
+  function clearSearch() {
+    latestSearch.current++;
+    setResult(null);
+  }
   async function search(cursor?: string, query = q) {
+    const request = ++latestSearch.current;
     const p = new URLSearchParams({
       q: query,
       ...(sid ? { source_id: sid } : {}),
       ...(version ? { version } : {}),
       ...(cursor ? { cursor } : {}),
     });
-    const r = await api(`/collections/${cid}/search?${p}`);
-    setResult(
-      cursor ? { ...r, results: [...result.results, ...r.results] } : r,
-    );
+    try {
+      const r = await api(`/collections/${cid}/search?${p}`);
+      if (request !== latestSearch.current) return;
+      setResult(
+        cursor ? { ...r, results: [...result.results, ...r.results] } : r,
+      );
+    } catch (error) {
+      if (request === latestSearch.current) throw error;
+    }
   }
   return (
     <>
@@ -66,7 +77,7 @@ export function Search({
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
-            setResult(null);
+            clearSearch();
           }}
         />
         <Button primary type="submit">
@@ -77,7 +88,7 @@ export function Search({
           value={sid}
           onChange={(e) => {
             setSid(e.target.value);
-            setResult(null);
+            clearSearch();
           }}
         >
           <option value="">All sources</option>
@@ -92,7 +103,7 @@ export function Search({
           value={version}
           onChange={(e) => {
             setVersion(e.target.value);
-            setResult(null);
+            clearSearch();
           }}
         >
           <option value="">All versions</option>
