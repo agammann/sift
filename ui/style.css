@@ -140,6 +140,8 @@ aside button {
   border: 0;
   background: none;
   white-space: normal;
+  overflow-wrap: anywhere;
+  scroll-margin-block: 6px;
   text-align: left;
   padding: 11px 13px;
 }
@@ -178,6 +180,10 @@ header {
   align-items: flex-start;
   gap: 24px;
   margin-bottom: 22px;
+}
+header > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 header p {
   font-size: 16px;
@@ -587,10 +593,6 @@ footer {
   header {
     gap: 10px;
     flex-wrap: wrap;
-  }
-  header > div {
-    min-width: 0;
-    overflow-wrap: anywhere;
   }
   header button {
     padding: 9px 12px;

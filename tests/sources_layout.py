@@ -79,6 +79,22 @@ def check_search(page):
     expect(results).to_have_count(0)
 
 
+def check_long_collection_name(page):
+    name = "ProjectDocumentation" * 6  # 120 characters, the supported maximum.
+    page.get_by_role("button", name="New collection").click()
+    page.get_by_label("Collection name").fill(name)
+    page.get_by_role("button", name="Create collection", exact=True).click()
+    expect(page.get_by_role("heading", name=name)).to_be_visible()
+    collection = page.get_by_role("button", name=name)
+    for width in (320, 680, 681, 768, 1366):
+        page.set_viewport_size({"width": width, "height": 844})
+        overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+        assert overflow == 0, f"Long name exceeds the {width}px viewport by {overflow}px"
+        collection.focus()
+        expect(collection).to_be_in_viewport(ratio=1)
+        assert page.evaluate("window.scrollX") == 0
+
+
 if __name__ == "__main__":
     cli = Path(sys.argv[1] if len(sys.argv) > 1 else "dist/cli.js").resolve()
     origin = "http://127.0.0.1:4587"
@@ -97,6 +113,7 @@ if __name__ == "__main__":
                 page.goto(origin)
                 check_sources(page)
                 check_search(page)
+                check_long_collection_name(page)
                 browser.close()
             finally:
                 server.terminate()
