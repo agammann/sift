@@ -4,17 +4,20 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * 2' # Tuesday 06:23 UTC, Apple Silicon
 permissions:
   contents: read
 concurrency:
-  group: sift-${{ github.workflow }}-${{ github.ref }}
+  group: sift-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   verify:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-22.04, macos-latest]
+        # Scheduled Mac checks need the same Linux-built archive as routine CI.
+        os: ${{ fromJSON(github.event_name == 'schedule' && '["ubuntu-22.04","macos-26"]' || '["windows-latest","ubuntu-22.04","macos-26-intel"]') }}
         node: ["24.15.0", "26.13.1"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
@@ -44,6 +47,7 @@ jobs:
             artifacts/SHA256SUMS
           if-no-files-found: error
   node24-types:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
@@ -69,6 +73,7 @@ jobs:
           grep -F 'node:vfs' "$RUNNER_TEMP/sift-node24-probe.log"
           pnpm exec tsc --noEmit
   node-compatibility:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-22.04
     timeout-minutes: 10
     steps:
@@ -93,7 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-22.04, macos-latest]
+        os: ${{ fromJSON(github.event_name == 'schedule' && '["macos-26"]' || '["windows-latest","ubuntu-22.04","macos-26-intel"]') }}
         node: ["24.15.0", "26.13.1"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
@@ -150,6 +155,7 @@ jobs:
             if (!messages.some(message => message.includes('already published; leaving it unchanged')))
               throw new Error('Published release guard did not return as expected');
   artifact_missing_guard:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-22.04
     timeout-minutes: 5
     steps:
