@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-This guide takes you from the downloadable archive to a searchable collection. Sift runs on your computer. The [public website](https://sift-docs.alx21.chatgpt.site/) provides information and versioned downloads. Use the pinned [GitHub release](https://github.com/agammann/sift/releases/tag/v1.0.9) for the current archive.
+This guide takes you from the downloadable archive to a searchable collection. Sift runs on your computer. The [public website](https://sift-docs.alx21.chatgpt.site/) provides information and versioned downloads. Use the pinned [GitHub release](https://github.com/agammann/sift/releases/tag/v1.0.10) for the current archive.
 
 ## Before you begin
 
@@ -18,16 +18,16 @@ Expect `v24.15.0` or a newer `v24.x.x`, or `v26.13.1` or a newer `v26.x.x`. Othe
 
 Download both files into the same new folder, such as a folder named `Sift` in your Documents directory:
 
-1. [sift-local-1.0.9.tgz](https://github.com/agammann/sift/releases/download/v1.0.9/sift-local-1.0.9.tgz)
-2. [sift-local-1.0.9.tgz.sha256](https://github.com/agammann/sift/releases/download/v1.0.9/sift-local-1.0.9.tgz.sha256)
+1. [sift-local-1.0.10.tgz](https://github.com/agammann/sift/releases/download/v1.0.10/sift-local-1.0.10.tgz)
+2. [sift-local-1.0.10.tgz.sha256](https://github.com/agammann/sift/releases/download/v1.0.10/sift-local-1.0.10.tgz.sha256)
 
 Keep their original filenames. Open a terminal in that folder. On Windows, open the folder in File Explorer, right click an empty area, and choose **Open in Terminal**. Use a fresh folder so extraction will not overwrite another application named `package`.
 
 In **PowerShell**, compare the download with its checksum:
 
 ```powershell
-$siftExpectedHash = ((Get-Content .\sift-local-1.0.9.tgz.sha256 -Raw).Trim() -split '\s+')[0]
-$siftActualHash = (Get-FileHash .\sift-local-1.0.9.tgz -Algorithm SHA256).Hash
+$siftExpectedHash = ((Get-Content .\sift-local-1.0.10.tgz.sha256 -Raw).Trim() -split '\s+')[0]
+$siftActualHash = (Get-FileHash .\sift-local-1.0.10.tgz -Algorithm SHA256).Hash
 if ($siftActualHash -ne $siftExpectedHash) { throw 'Checksum mismatch. Download the archive again.' }
 'Checksum matches.'
 ```
@@ -35,13 +35,13 @@ if ($siftActualHash -ne $siftExpectedHash) { throw 'Checksum mismatch. Download 
 On **macOS**, use:
 
 ```sh
-shasum -a 256 -c sift-local-1.0.9.tgz.sha256
+shasum -a 256 -c sift-local-1.0.10.tgz.sha256
 ```
 
 On **Linux**, use:
 
 ```sh
-sha256sum -c sift-local-1.0.9.tgz.sha256
+sha256sum -c sift-local-1.0.10.tgz.sha256
 ```
 
 Expect `Checksum matches.` in PowerShell, or a result ending in `OK` on macOS/Linux. A mismatch means the file does not match the published checksum; do not continue with that copy.
@@ -51,7 +51,7 @@ Expect `Checksum matches.` in PowerShell, or a result ending in `OK` on macOS/Li
 From the same folder:
 
 ```sh
-tar -xzf sift-local-1.0.9.tgz
+tar -xzf sift-local-1.0.10.tgz
 node package/dist/cli.js version
 node package/dist/cli.js doctor
 node package/dist/cli.js start
@@ -61,7 +61,7 @@ The archive creates a `package` folder. Keep it where you intend to run Sift, es
 
 | Step | Expected result |
 | --- | --- |
-| `version` | `Sift 1.0.9` |
+| `version` | `Sift 1.0.10` |
 | `doctor` | JSON containing `"ok": true`, `"integrity": "ok"`, and the database path |
 | `start` | A message containing `http://127.0.0.1:4587` and the data path |
 
@@ -75,7 +75,7 @@ Open **http://127.0.0.1:4587**. Use that exact address, including `127.0.0.1`. K
 
 [Open the interactive browser demo](https://sift-docs.alx21.chatgpt.site/#example) to try the search without installing Sift.
 
-The offline sample is included in [Sift 1.0.9](https://github.com/agammann/sift/releases/download/v1.0.9/sift-local-1.0.9.tgz). If Sift is already running, skip the download and follow the steps below. Otherwise, [verify the download](#download-and-verify) and [start Sift](#extract-and-start) first.
+The offline sample is included in [Sift 1.0.10](https://github.com/agammann/sift/releases/download/v1.0.10/sift-local-1.0.10.tgz). If Sift is already running, skip the download and follow the steps below. Otherwise, [verify the download](#download-and-verify) and [start Sift](#extract-and-start) first.
 
 1. Choose **Create your first collection**, enter a name, and choose **Create collection**.
 2. In **Sources**, choose **Import offline sample**. Sift loads one fictional Example SDK guide. **Refresh** reads the same bundled page without contacting a website.
@@ -122,7 +122,7 @@ To return later, open a terminal in the same folder and run `node package/dist/c
 If Node's npm command is available, you can install the downloaded archive globally instead of using its extracted CLI:
 
 ```sh
-npm install --global ./sift-local-1.0.9.tgz
+npm install --global ./sift-local-1.0.10.tgz
 sift version
 sift doctor
 sift start

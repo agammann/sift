@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.10
+
+- Compare saved revisions and keep late search responses from replacing newer results.
+
 ## 1.0.9
 
 `read_document` now pages past one million characters and keeps UTF-16 surrogate pairs together at page boundaries.
