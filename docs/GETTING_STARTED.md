@@ -69,7 +69,13 @@ Doctor creates the default workspace on first use. Stop any existing management 
 
 Open **http://127.0.0.1:4587**. Use that exact address, including `127.0.0.1`. Keep the terminal open while using the interface. Ctrl+C stops the management process. Closing a browser tab does not stop it.
 
-## Try the offline sample
+<a name="try-the-offline-sample"></a>
+
+## Download the offline sample
+
+[Open the interactive browser demo](https://sift-docs.alx21.chatgpt.site/#example) to try the search without installing Sift.
+
+The offline sample is included in [Sift 1.0.9](https://github.com/agammann/sift/releases/download/v1.0.9/sift-local-1.0.9.tgz). If Sift is already running, skip the download and follow the steps below. Otherwise, [verify the download](#download-and-verify) and [start Sift](#extract-and-start) first.
 
 1. Choose **Create your first collection**, enter a name, and choose **Create collection**.
 2. In **Sources**, choose **Import offline sample**. Sift loads one fictional Example SDK guide. **Refresh** reads the same bundled page without contacting a website.
