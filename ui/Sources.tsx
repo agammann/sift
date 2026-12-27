@@ -75,8 +75,8 @@ export function Sources({
           <p>Only the origins and paths you allow.</p>
           {!sources.some((s) => s.url === sample.url) && (
             <p>
-              The offline sample is a fictional SDK guide. Try searching for
-              “retry delay”.
+              Import the bundled fictional SDK guide here, then open Search and
+              try “retry delay”. No extra download is needed in the running app.
             </p>
           )}
         </div>

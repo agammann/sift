@@ -13,6 +13,7 @@ def check_sources(page):
     page.get_by_role("button", name="Create your first collection").click()
     page.get_by_label("Collection name").fill("Fictional SDK lab")
     page.get_by_role("button", name="Create collection", exact=True).click()
+    expect(page.get_by_text("No extra download is needed in the running app.", exact=False)).to_be_visible()
     page.get_by_role("button", name="Import offline sample").click()
     expect(page.get_by_text("Latest refresh: completed")).to_be_visible()
 

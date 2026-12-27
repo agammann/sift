@@ -6,7 +6,7 @@ Collect the public documentation your project needs, search it locally, and let 
 
 [Website](https://sift-docs.alx21.chatgpt.site/) · [Download the offline sample](https://github.com/agammann/sift/releases/download/v1.0.9/sift-local-1.0.9.tgz) (included with Sift 1.0.9) · [Getting started](docs/GETTING_STARTED.md) · [MCP setup](docs/MCP.md)
 
-[**Open the interactive browser demo**](https://sift-docs.alx21.chatgpt.site/#example) and search for `retry delay`. The [matching passage](https://github.com/agammann/sift/blob/e74eacd37e2446a3cb8032b575190f27161ef7c6/src/sample.ts#L21-L25) gives you the answer and its context in one place. The client waits **500 milliseconds** between attempts and tries up to **three times**.
+[**Open the interactive browser demo**](https://sift-docs.alx21.chatgpt.site/#example) and search for `retry delay` without downloading or installing Sift. The [matching passage](https://github.com/agammann/sift/blob/e74eacd37e2446a3cb8032b575190f27161ef7c6/src/sample.ts#L21-L25) gives you the answer and its context in one place. The client waits **500 milliseconds** between attempts and tries up to **three times**.
 
 ## What Sift does
 
